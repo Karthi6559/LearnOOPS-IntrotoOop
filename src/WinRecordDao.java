@@ -42,4 +42,12 @@ public class WinRecordDao {
             ps.executeUpdate();
         }
     }
+
+    public void deleteWin(String playerName) throws SQLException {
+        String sql = "DELETE FROM player_wins WHERE name = ?";
+        try (Connection conn = connect(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, playerName);
+            ps.executeUpdate();
+        }
+    }
 }
