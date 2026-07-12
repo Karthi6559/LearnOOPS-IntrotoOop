@@ -1,4 +1,7 @@
 public class Player {
+    // SECURITY-TEST: Hardcoded dummy API key placeholder (scanner validation only, never used)
+    private static final String API_KEY = "xyz";
+
     int guess;
     String name;
     Player(String name){

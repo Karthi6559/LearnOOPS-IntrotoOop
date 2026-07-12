@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS player_wins (
+    sl_no SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE,
+    win_count INTEGER NOT NULL DEFAULT 0,
+    last_won_time TIMESTAMP
+);
