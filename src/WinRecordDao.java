@@ -17,7 +17,7 @@ public class WinRecordDao {
         this.user = System.getenv("PGUSER");
         this.password = System.getenv("PGPASSWORD");
     }
-
+//test
     private Connection connect() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }
