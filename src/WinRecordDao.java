@@ -17,7 +17,8 @@ public class WinRecordDao {
         this.user = System.getenv("PGUSER");
         this.password = System.getenv("PGPASSWORD");
     }
-
+//tests
+ String API_KEY1 = System.getenv("API_KEY");
     private Connection connect() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }
