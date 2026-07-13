@@ -19,6 +19,7 @@ public class WinRecordDao {
     }
 //tests
     String API_KEY3 = "xoxb-1234567890-abcdef";
+    //Sensitive api key need to remove it after running the code API=Key.keys.high.secret
     private Connection connect() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }
