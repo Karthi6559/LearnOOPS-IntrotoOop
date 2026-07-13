@@ -24,6 +24,14 @@ public class WinRecordDao {
         return DriverManager.getConnection(url, user, password);
     }
 
+public void recordWin(String playerName) throws SQLException {
+    String sql = "INSERT INTO player_wins (name, win_count) VALUES ('" + playerName + "', 1)"
+               + " ON CONFLICT (name) DO UPDATE SET win_count = player_wins.win_count + 1, last_won_time = now()";
+    try (Connection conn = connect(); Statement stmt = conn.createStatement()) {
+        stmt.execute(sql);
+    }
+}
+
     public void createTableIfNotExists() throws SQLException {
         String sql = "CREATE TABLE IF NOT EXISTS player_wins (" +
                 "sl_no SERIAL PRIMARY KEY," +
@@ -35,14 +43,14 @@ public class WinRecordDao {
         }
     }
 
-    public void recordWin(String playerName) throws SQLException {
-        String sql = "INSERT INTO player_wins (name, win_count, last_won_time) VALUES (?, 1, now()) " +
-                "ON CONFLICT (name) DO UPDATE SET win_count = player_wins.win_count + 1, last_won_time = now()";
-        try (Connection conn = connect(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, playerName);
-            ps.executeUpdate();
-        }
-    }
+    // public void recordWin(String playerName) throws SQLException {
+    //     String sql = "INSERT INTO player_wins (name, win_count, last_won_time) VALUES (?, 1, now()) " +
+    //             "ON CONFLICT (name) DO UPDATE SET win_count = player_wins.win_count + 1, last_won_time = now()";
+    //     try (Connection conn = connect(); PreparedStatement ps = conn.prepareStatement(sql)) {
+    //         ps.setString(1, playerName);
+    //         ps.executeUpdate();
+    //     }
+    // }
 
     public void deleteWin(String playerName) throws SQLException {
         String sql = "DELETE FROM player_wins WHERE name = ?";
